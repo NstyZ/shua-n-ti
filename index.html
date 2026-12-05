@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
-<meta name="description" content="刷N题：把各种刷题网站收进一个地方。目前提供数字图像处理、Linux 操作系统两个期末复习题库。">
+<meta name="description" content="刷N题：把各种刷题网站收进一个地方。目前提供数字图像处理、Linux 操作系统、概率论三个期末复习题库。">
 <title>刷N题 · 各种刷题网站的集合</title>
 <script>
   // 尽早应用主题，避免闪烁
@@ -26,6 +26,7 @@
   --shadow-lg: 0 2px 4px rgba(18,21,28,.04), 0 28px 60px -20px rgba(18,21,28,.25);
   --dip: #0f766e; --dip-soft: rgba(15,118,110,.10);
   --linux: #c2410c; --linux-soft: rgba(194,65,12,.09);
+  --prob: #2b45d1; --prob-soft: rgba(43,69,209,.10);
   --serif: "Songti SC", "Source Han Serif SC", "Noto Serif CJK SC", Georgia, serif;
   --sans: -apple-system, BlinkMacSystemFont, "PingFang SC", "Source Han Sans SC", "Noto Sans CJK SC", "Microsoft YaHei", "Segoe UI", sans-serif;
   --mono: "SF Mono", "JetBrains Mono", Menlo, Consolas, monospace;
@@ -40,6 +41,7 @@
   --shadow-lg: 0 2px 4px rgba(0,0,0,.3), 0 30px 60px -20px rgba(0,0,0,.7);
   --dip: #2dd4bf; --dip-soft: rgba(45,212,191,.12);
   --linux: #fb923c; --linux-soft: rgba(251,146,60,.12);
+  --prob: #6b8afd; --prob-soft: rgba(107,138,253,.14);
 }
 
 * { box-sizing: border-box; }
@@ -169,6 +171,7 @@ kbd {
 }
 .site-card[data-id="dip"] { --c: var(--dip); --c-soft: var(--dip-soft); }
 .site-card[data-id="linux"] { --c: var(--linux); --c-soft: var(--linux-soft); }
+.site-card[data-id="prob"] { --c: var(--prob); --c-soft: var(--prob-soft); }
 .site-card::before { /* 跟随鼠标的光斑 */
   content: ""; position: absolute; inset: 0; z-index: 0; pointer-events: none; opacity: 0; transition: opacity .3s;
   background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 0%), var(--c-soft), transparent 60%);
@@ -202,6 +205,22 @@ kbd {
 .term .p { color: #7ee787; } .term .k { color: #ffa657; } .term .m { color: #8b949e; }
 .term .cursor { display: inline-block; width: 7px; height: 14px; background: #c9d1d9; vertical-align: -2px; animation: blink 1s steps(1) infinite; }
 @keyframes blink { 50% { opacity: 0; } }
+
+/* 概率论：交互式正态分布曲线 */
+.prob-vis {
+  background-color: var(--panel-2);
+  background-image: linear-gradient(var(--line) 1px, transparent 1px), linear-gradient(90deg, var(--line) 1px, transparent 1px);
+  background-size: 18px 18px;
+}
+.prob-vis svg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.prob-vis .bell-area-1 { fill: var(--prob); opacity: .24; transition: opacity .45s var(--ease); }
+.prob-vis .bell-area-2 { fill: var(--prob); opacity: 0; transition: opacity .45s var(--ease); }
+.prob-vis .bell-line { fill: none; stroke: var(--ink); stroke-width: 2.2; stroke-linecap: round; }
+.prob-vis .bell-axis { stroke: var(--line-2); stroke-width: 1; }
+.prob-vis .bell-mu { stroke: var(--prob); stroke-width: 1.4; stroke-dasharray: 4 3; opacity: .75; }
+.prob-vis .bell-bar { fill: var(--prob); opacity: .18; transform-origin: bottom; transition: transform .5s var(--ease), opacity .4s; }
+.site-card:hover .prob-vis .bell-area-2, .site-card:focus-within .prob-vis .bell-area-2 { opacity: .22; }
+.site-card:hover .prob-vis .bell-bar, .site-card:focus-within .prob-vis .bell-bar { opacity: .34; }
 
 .card-body { padding: 20px 24px 22px; display: flex; flex-direction: column; flex: 1; }
 .card-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
@@ -301,7 +320,7 @@ kbd {
       <nav class="nav">
         <a href="#sites">题库</a>
         <a href="#about">关于</a>
-        <span class="pill"><span class="dot"></span>02 个题库 · 持续增加</span>
+        <span class="pill"><span class="dot"></span>03 个题库 · 持续增加</span>
         <button class="theme-btn" id="themeBtn" aria-label="切换深色 / 浅色模式" title="切换主题">
           <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
           <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
@@ -317,11 +336,11 @@ kbd {
       <div>
         <div class="kicker">ONE PLACE · KEEP PRACTICING</div>
         <h1>刷<span class="n">N</span>题</h1>
-        <p class="lead">把各种刷题网站收进一个地方。从数字图像处理到 Linux 操作系统，把知识点一题一题刷成自己的。</p>
+        <p class="lead">把各种刷题网站收进一个地方。从数字图像处理、Linux 操作系统到概率论，把知识点一题一题刷成自己的。</p>
 
         <label class="search" id="searchBox">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
-          <input id="q" type="search" autocomplete="off" placeholder="搜索题库、科目或知识点，如「频域」「Shell」" aria-label="搜索题库">
+          <input id="q" type="search" autocomplete="off" placeholder="搜索题库、科目或知识点，如「频域」「Shell」「贝叶斯」" aria-label="搜索题库">
           <button class="clear" id="clearBtn" type="button" aria-label="清空搜索">×</button>
           <kbd>/</kbd>
         </label>
@@ -331,8 +350,8 @@ kbd {
       </div>
 
       <aside class="stats" aria-label="题库统计">
-        <div class="stat"><b data-count="2" data-pad="2">00</b><span>已上线题库</span></div>
-        <div class="stat"><b data-count="824">0</b><span>道练习题</span></div>
+        <div class="stat"><b data-count="3" data-pad="2">00</b><span>已上线题库</span></div>
+        <div class="stat"><b data-count="1110">0</b><span>道练习题</span></div>
         <div class="stat"><b data-count="167">0</b><span>页复习讲义</span></div>
         <div class="stat"><b data-count="4">0</b><span>套真题全解</span></div>
       </aside>
@@ -351,7 +370,7 @@ kbd {
             <button class="chip" data-filter="exam">有真题</button>
             <button class="chip" data-filter="recent">最近访问</button>
           </div>
-          <span class="counter" id="counter"><b>02</b> / 02</span>
+          <span class="counter" id="counter"><b>03</b> / 03</span>
         </div>
       </div>
 
@@ -408,6 +427,54 @@ kbd {
             <div class="card-links">
               <a class="btn btn-primary" data-track href="https://nstyz.github.io/linux-review/">进入题库 <span class="arr">↗</span></a>
               <a class="btn btn-ghost" data-track href="https://nstyz.github.io/linux-review/review.html">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M4 19.5V21h16"/></svg>复习讲义</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- 题库 03 -->
+        <article class="site-card reveal" data-id="prob" data-name="概率论" data-url="https://nstyz.github.io/prob-review/"
+          data-tags="lecture"
+          data-keywords="概率论 probability 随机事件 样本空间 古典概型 几何概型 条件概率 全概率 贝叶斯 独立性 随机变量 分布函数 二项分布 泊松分布 几何分布 均匀分布 指数分布 正态分布 多维随机变量 边缘分布 条件分布 卷积 期望 方差 协方差 相关系数 切比雪夫 大数定律 中心极限定理 课本习题 讲义 实验室 查表 期末复习">
+          <div class="visual prob-vis" aria-hidden="true">
+            <svg viewBox="0 0 360 150" preserveAspectRatio="none">
+              <line class="bell-axis" x1="18" y1="126" x2="342" y2="126"/>
+              <line class="bell-mu" x1="180" y1="22" x2="180" y2="126"/>
+              <g>
+                <rect class="bell-bar" x="78" y="114" width="14" height="12" rx="2"/>
+                <rect class="bell-bar" x="98" y="98" width="14" height="28" rx="2"/>
+                <rect class="bell-bar" x="118" y="72" width="14" height="54" rx="2"/>
+                <rect class="bell-bar" x="138" y="45" width="14" height="81" rx="2"/>
+                <rect class="bell-bar" x="158" y="28" width="14" height="98" rx="2"/>
+                <rect class="bell-bar" x="188" y="28" width="14" height="98" rx="2"/>
+                <rect class="bell-bar" x="208" y="45" width="14" height="81" rx="2"/>
+                <rect class="bell-bar" x="228" y="72" width="14" height="54" rx="2"/>
+                <rect class="bell-bar" x="248" y="98" width="14" height="28" rx="2"/>
+                <rect class="bell-bar" x="268" y="114" width="14" height="12" rx="2"/>
+              </g>
+              <path class="bell-area-2" d="M 88 126 L 88 112 C 118 100 144 24 180 24 C 216 24 242 100 272 112 L 272 126 Z"/>
+              <path class="bell-area-1" d="M 134 126 L 134 62 C 150 38 164 24 180 24 C 196 24 210 38 226 62 L 226 126 Z"/>
+              <path class="bell-line" d="M 24 125 C 72 124 102 115 128 74 C 148 42 162 24 180 24 C 198 24 212 42 232 74 C 258 115 288 124 336 125"/>
+            </svg>
+            <span class="cap"><span class="off">P(|Z|≤1) = 68.27%</span><span class="on">P(|Z|≤2) = 95.45% · Φ(x)</span></span>
+          </div>
+          <div class="card-body">
+            <div class="card-top">
+              <span class="card-num">LIBRARY 03</span>
+              <span class="badges"><span class="badge recent">最近访问</span><span class="badge">● 已上线</span></span>
+            </div>
+            <h3>概率论</h3>
+            <div class="en">PROBABILITY THEORY · STOCHASTIC ATELIER</div>
+            <p>基于刘金山主编《概率论》，涵盖随机事件、一维与多维分布、数字特征及极限定理。286 道题（165 章节自测 + 121 课本原题全解），配 5 章复习精讲、附表 1/2 实时查表抽屉和交互式概率实验室。</p>
+            <div class="metrics">
+              <div class="metric"><b>286</b><span>道题</span></div>
+              <div class="metric"><b>121</b><span>课本原题</span></div>
+              <div class="metric"><b>4</b><span>数理实验</span></div>
+            </div>
+            <div class="tags"><span class="tag">165 章节自测</span><span class="tag">121 课本全解</span><span class="tag">附表1/2查表</span><span class="tag">概率实验室</span></div>
+            <div class="card-links">
+              <a class="btn btn-primary" data-track href="https://nstyz.github.io/prob-review/">进入题库 <span class="arr">↗</span></a>
+              <a class="btn btn-ghost" data-track href="https://nstyz.github.io/prob-review/review.html">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M4 19.5V21h16"/></svg>复习讲义</a>
             </div>
           </div>

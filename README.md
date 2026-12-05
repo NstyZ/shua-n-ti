@@ -6,5 +6,6 @@
 
 - [数字图像处理](https://nstyz.github.io/dip-review/) · 419 题 / 45 页复习讲义 / 403 题索引 / 79 道课本习题精讲
 - [Linux 操作系统](https://nstyz.github.io/linux-review/) · 405 题（288 章节自测 + 117 课程原题）/ 122 页复习讲义 / 四套真题 / 24 个终端实操任务
+- [概率论](https://nstyz.github.io/prob-review/) · 286 题（165 章节自测 + 121 课本原题全解）/ 5 章复习精讲 / 附表 1·2 实时查表 / 交互式概率实验室
 
 更多题库开发中，敬请期待。
